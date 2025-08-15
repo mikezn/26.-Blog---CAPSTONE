@@ -1,0 +1,20 @@
+<body>
+    <form action="/submit" method="POST">
+        <h1>New Blog Post</h1>
+        <input type="text" name="title" placeholder="Blog Title">
+        <input type="text" name="content" placeholder="Content">
+        <input type="submit" value="OK">
+    </form>
+    <ul>
+        <% locals.blogPosts.forEach(post => { %>
+            <li>
+                <h2><%= post.title %></h2>
+                <p><%= post.content %></p>
+                <a href="/edit/<%= post.id %>">Edit</a>
+                <form action="/delete/<%= post.id %>?_method=DELETE" method="POST">
+                   <button type="submit">Delete</button>
+                </form>
+            </li>
+        <% }); %>
+    </ul>
+</body>
